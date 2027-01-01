@@ -1,40 +1,165 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DoomScene — Scenepack Archive</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoomScene</title>
 <style>
-:root{--bg:#080a10;--panel:#101521;--blue:#287bff;--muted:#9aa6bb;--line:#202a3b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#14284d 0,transparent 34%),var(--bg);color:#f5f7fb;font:15px/1.5 Arial,sans-serif}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#080a10dd;position:sticky;top:0}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}.logo span{color:#438cff}
-nav{display:flex;gap:24px;color:#c2ccdc}button{background:var(--blue);border:0;color:white;padding:11px 17px;border-radius:8px;font-weight:700;cursor:pointer}
-main{max-width:1180px;margin:auto;padding:55px 24px}.hero{padding:48px 0 38px}.eyebrow{color:#6da5ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.03;margin:13px 0;max-width:700px}h1 span{color:#4b91ff}.hero p{color:var(--muted);font-size:17px;max-width:580px}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 34px}input,select{background:#111827;border:1px solid var(--line);color:white;border-radius:8px;padding:13px 15px;font-size:14px}input{flex:1;min-width:210px}
-.layout{display:grid;grid-template-columns:190px 1fr;gap:26px}.side,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px}.side{padding:18px;height:max-content}.side h3{margin:0 0 12px}.side p{color:var(--muted);margin:9px 0;cursor:pointer}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px}.section-head h2{margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#397ee9}.cover{height:150px;background:linear-gradient(135deg,#142b50,#07101d 55%,#2457a2);display:flex;align-items:end;padding:14px;font-weight:800;font-size:19px}.card:nth-child(2) .cover{background:linear-gradient(135deg,#392d42,#10111d 55%,#7b4c63)}.card:nth-child(3) .cover{background:linear-gradient(135deg,#243e3b,#10151a 55%,#477d70)}.info{padding:14px}.info small{color:var(--muted)}.info strong{display:block;margin-bottom:4px}.tag{display:inline-block;color:#8db8ff;background:#152a4c;padding:4px 8px;border-radius:5px;font-size:11px;margin-top:10px}
-footer{border-top:1px solid var(--line);padding:25px 7%;color:var(--muted);margin-top:50px}
-@media(max-width:760px){nav{display:none}.layout{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:repeat(2,1fr)}main{padding-top:25px}}@media(max-width:440px){.grid{grid-template-columns:1fr}.cover{height:175px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
+header{height:75px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#090909ee;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#c5ff42}
+nav{display:flex;gap:25px}
+nav button{background:none;border:0;color:#999;cursor:pointer;font-size:13px}
+nav button:hover{color:#c5ff42}
+.login{background:#c5ff42;color:#111;border:0;padding:11px 20px;border-radius:5px;font-weight:bold}
+.hero{padding:75px 8% 55px;background:radial-gradient(ellipse at 80% 20%,#242b17,transparent 45%)}
+.hero small{color:#c5ff42;letter-spacing:3px}
+h1{font-size:65px;line-height:1;margin:20px 0}
+h1 span{color:#c5ff42}
+.hero p{color:#999;max-width:480px;line-height:1.7}
+main{padding:30px 7% 70px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.tab{background:#151515;color:#aaa;border:1px solid #292929;padding:11px 18px;border-radius:5px;cursor:pointer}
+.tab.active{background:#c5ff42;color:#111;border-color:#c5ff42}
+.tools{display:flex;gap:10px;margin-bottom:30px}
+input,select{background:#151515;color:white;border:1px solid #292929;padding:12px;border-radius:5px}
+input{flex:1}
+h2{font-size:21px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{background:#141414;border:1px solid #292929;border-radius:7px;overflow:hidden;cursor:pointer;transition:.3s;animation:appear .5s ease}
+.card:hover{transform:translateY(-6px);border-color:#c5ff42}
+.cover{height:210px;display:flex;align-items:end;padding:15px;font-size:20px;font-weight:bold;background:linear-gradient(145deg,#414141,#111 65%,#303a1c);position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent)}
+.cover span{z-index:1}
+.card:nth-child(2) .cover{background:linear-gradient(145deg,#51413b,#111 65%,#39302b)}
+.card:nth-child(3) .cover{background:linear-gradient(145deg,#34473d,#111 65%,#202c23)}
+.card:nth-child(4) .cover{background:linear-gradient(145deg,#34394b,#111 65%,#252a39)}
+.info{padding:15px}
+.info small{color:#888}
+.tag{color:#c5ff42;font-size:10px;margin-top:10px}
+footer{padding:25px 7%;border-top:1px solid #252525;color:#777;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#171717;border:1px solid #333;padding:25px;width:450px;max-width:100%;border-radius:8px;animation:appear .25s}
+.modal button{padding:10px 15px;background:#c5ff42;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:480px){h1{font-size:45px}.grid{grid-template-columns:1fr}.cover{height:230px}}
 </style>
 </head>
 <body>
-<header><div class="logo">DOOM<span>SCENE</span></div><nav><span>Explorar</span><span>Categorias</span><span>Comunidade</span></nav><button onclick="alert('Login será conectado na próxima etapa.')">Entrar</button></header>
+
+<header>
+<div class="logo">DOOM<span>SCENE</span></div>
+<nav>
+<button onclick="filter('all')">Discover</button>
+<button onclick="filter('series')">Series</button>
+<button onclick="filter('movies')">Movies</button>
+<button onclick="filter('anime')">Anime</button>
+</nav>
+<button class="login">SIGN IN</button>
+</header>
+
+<section class="hero">
+<small>THE EDITOR'S ARCHIVE</small>
+<h1>FIND YOUR<br>NEXT <span>SCENE.</span></h1>
+<p>Explore scenepacks, discover characters and find everything you need for your next edit.</p>
+</section>
+
 <main>
-<section class="hero"><div class="eyebrow">O arquivo dos editores</div><h1>YOUR SCENES.<br><span>YOUR EDITS.</span> OUR VAULT.</h1><p>Encontre scenepacks, explore personagens e descubra material para sua próxima edição.</p><div class="tools"><input id="search" placeholder="Pesquisar scenepacks..." oninput="filterCards()"><select id="category" onchange="filterCards()"><option value="all">Todas as categorias</option><option value="series">Séries</option><option value="movies">Filmes</option><option value="anime">Anime</option></select></div></section>
-<div class="layout"><aside class="side"><h3>Explorar</h3><p onclick="setCat('all')">Todos os packs</p><p onclick="setCat('series')">Séries</p><p onclick="setCat('movies')">Filmes</p><p onclick="setCat('anime')">Anime</p><hr style="border-color:#202a3b"><h3>Comunidade</h3><p>Compartilhe suas edições</p><p>Conheça criadores</p></aside>
-<section><div class="section-head"><h2>Scenepacks em destaque</h2><small style="color:#9aa6bb">DEMO</small></div><div class="grid" id="grid">
-<article class="card" data-category="series" data-name="Wednesday Addams"><div class="cover">WEDNESDAY</div><div class="info"><strong>Wednesday Addams</strong><small>Série · 1080p</small><div class="tag">SCENEPACK</div></div></article>
-<article class="card" data-category="series" data-name="Thomas Shelby"><div class="cover">THOMAS SHELBY</div><div class="info"><strong>Thomas Shelby</strong><small>Série · 4K</small><div class="tag">SCENEPACK</div></div></article>
-<article class="card" data-category="movies" data-name="Katniss Everdeen"><div class="cover">KATNISS</div><div class="info"><strong>Katniss Everdeen</strong><small>Filme · 1080p</small><div class="tag">SCENEPACK</div></div></article>
-<article class="card" data-category="series" data-name="Jenna Ortega"><div class="cover">JENNA ORTEGA</div><div class="info"><strong>Jenna Ortega</strong><small>Série · 1080p</small><div class="tag">SCENEPACK</div></div></article>
-<article class="card" data-category="anime" data-name="Gojo Satoru"><div class="cover">GOJO SATORU</div><div class="info"><strong>Gojo Satoru</strong><small>Anime · 1080p</small><div class="tag">SCENEPACK</div></div></article>
-<article class="card" data-category="movies" data-name="Paul Atreides"><div class="cover">PAUL ATREIDES</div><div class="info"><strong>Paul Atreides</strong><small>Filme · 4K</small><div class="tag">SCENEPACK</div></div></article>
-</div></section></div></main>
-<footer>© 2027 DoomScene · Seu próximo edit começa aqui.</footer>
+<div class="tabs">
+<button class="tab active" onclick="filter('all',this)">All packs</button>
+<button class="tab" onclick="filter('series',this)">Series</button>
+<button class="tab" onclick="filter('movies',this)">Movies</button>
+<button class="tab" onclick="filter('anime',this)">Anime</button>
+</div>
+
+<div class="tools">
+<input id="search" placeholder="Search scenepacks..." oninput="searchPacks()">
+<select id="sort" onchange="searchPacks()">
+<option value="normal">Featured</option>
+<option value="az">A - Z</option>
+</select>
+</div>
+
+<h2 id="heading">Featured scenepacks</h2>
+
+<div class="grid" id="grid">
+<div class="card" data-category="series" data-name="Wednesday Addams" onclick="openPack('Wednesday Addams')">
+<div class="cover"><span>WEDNESDAY</span></div>
+<div class="info"><b>Wednesday Addams</b><div class="tag">SERIES · 4K</div></div>
+</div>
+
+<div class="card" data-category="series" data-name="Thomas Shelby" onclick="openPack('Thomas Shelby')">
+<div class="cover"><span>THOMAS SHELBY</span></div>
+<div class="info"><b>Thomas Shelby</b><div class="tag">SERIES · 1080P</div></div>
+</div>
+
+<div class="card" data-category="movies" data-name="Katniss Everdeen" onclick="openPack('Katniss Everdeen')">
+<div class="cover"><span>KATNISS EVERDEEN</span></div>
+<div class="info"><b>Katniss Everdeen</b><div class="tag">MOVIES · 4K</div></div>
+</div>
+
+<div class="card" data-category="series" data-name="Jenna Ortega" onclick="openPack('Jenna Ortega')">
+<div class="cover"><span>JENNA ORTEGA</span></div>
+<div class="info"><b>Jenna Ortega</b><div class="tag">SERIES · 1080P</div></div>
+</div>
+
+<div class="card" data-category="anime" data-name="Gojo Satoru" onclick="openPack('Gojo Satoru')">
+<div class="cover"><span>GOJO SATORU</span></div>
+<div class="info"><b>Gojo Satoru</b><div class="tag">ANIME · 4K</div></div>
+</div>
+
+<div class="card" data-category="movies" data-name="Paul Atreides" onclick="openPack('Paul Atreides')">
+<div class="cover"><span>PAUL ATREIDES</span></div>
+<div class="info"><b>Paul Atreides</b><div class="tag">MOVIES · 4K</div></div>
+</div>
+</div>
+</main>
+
+<footer>© 2027 DOOMSCENE — MADE FOR EDITORS</footer>
+
+<div class="modal" id="modal" onclick="closePack()">
+<div class="modal-box" onclick="event.stopPropagation()">
+<h2 id="packName"></h2>
+<p>Explore this scenepack and prepare your next edit.</p>
+<button onclick="alert('Download system will be added later.')">VIEW PACK</button>
+<button onclick="closePack()" style="background:#333;color:white">CLOSE</button>
+</div>
+</div>
+
 <script>
-function filterCards(){const q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;document.querySelectorAll('.card').forEach(x=>x.style.display=(x.dataset.name.toLowerCase().includes(q)&&(c==='all'||x.dataset.category===c))?'':'none')}
-function setCat(c){document.getElementById('category').value=c;filterCards()}
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>alert('Página individual do pack será conectada na próxima etapa.'))
+let current='all';
+
+function filter(category,button){
+current=category;
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+if(button)button.classList.add('active');
+else document.querySelectorAll('.tab')[0].classList.add('active');
+document.getElementById('heading').textContent=category==='all'?'Featured scenepacks':category+' scenepacks';
+searchPacks();
+}
+
+function searchPacks(){
+let q=document.getElementById('search').value.toLowerCase();
+let cards=[...document.querySelectorAll('.card')];
+if(document.getElementById('sort').value==='az')cards.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));
+cards.forEach(card=>{
+let match=card.dataset.name.toLowerCase().includes(q);
+let category=current==='all'||card.dataset.category===current;
+card.style.display=match&&category?'':'none';
+});
+document.getElementById('grid').append(...cards);
+}
+
+function openPack(name){
+document.getElementById('packName').textContent=name;
+document.getElementById('modal').style.display='flex';
+}
+function closePack(){
+document.getElementById('modal').style.display='none';
+}
 </script>
-</body></html>
+</body>
+</html>
