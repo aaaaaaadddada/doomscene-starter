@@ -1,165 +1,406 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DoomScene</title>
+<title>DoomScene — Scenepack Archive</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#090909;
+  --panel:#111;
+  --border:#252525;
+  --text:#f4f4f4;
+  --muted:#858585;
+  --accent:#b7ff4a;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
-header{height:75px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#090909ee;z-index:5}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#c5ff42}
-nav{display:flex;gap:25px}
-nav button{background:none;border:0;color:#999;cursor:pointer;font-size:13px}
-nav button:hover{color:#c5ff42}
-.login{background:#c5ff42;color:#111;border:0;padding:11px 20px;border-radius:5px;font-weight:bold}
-.hero{padding:75px 8% 55px;background:radial-gradient(ellipse at 80% 20%,#242b17,transparent 45%)}
-.hero small{color:#c5ff42;letter-spacing:3px}
-h1{font-size:65px;line-height:1;margin:20px 0}
-h1 span{color:#c5ff42}
-.hero p{color:#999;max-width:480px;line-height:1.7}
-main{padding:30px 7% 70px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.tab{background:#151515;color:#aaa;border:1px solid #292929;padding:11px 18px;border-radius:5px;cursor:pointer}
-.tab.active{background:#c5ff42;color:#111;border-color:#c5ff42}
-.tools{display:flex;gap:10px;margin-bottom:30px}
-input,select{background:#151515;color:white;border:1px solid #292929;padding:12px;border-radius:5px}
-input{flex:1}
-h2{font-size:21px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{background:#141414;border:1px solid #292929;border-radius:7px;overflow:hidden;cursor:pointer;transition:.3s;animation:appear .5s ease}
-.card:hover{transform:translateY(-6px);border-color:#c5ff42}
-.cover{height:210px;display:flex;align-items:end;padding:15px;font-size:20px;font-weight:bold;background:linear-gradient(145deg,#414141,#111 65%,#303a1c);position:relative}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent)}
-.cover span{z-index:1}
-.card:nth-child(2) .cover{background:linear-gradient(145deg,#51413b,#111 65%,#39302b)}
-.card:nth-child(3) .cover{background:linear-gradient(145deg,#34473d,#111 65%,#202c23)}
-.card:nth-child(4) .cover{background:linear-gradient(145deg,#34394b,#111 65%,#252a39)}
-.info{padding:15px}
-.info small{color:#888}
-.tag{color:#c5ff42;font-size:10px;margin-top:10px}
-footer{padding:25px 7%;border-top:1px solid #252525;color:#777;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:#171717;border:1px solid #333;padding:25px;width:450px;max-width:100%;border-radius:8px;animation:appear .25s}
-.modal button{padding:10px 15px;background:#c5ff42;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}
-@media(max-width:480px){h1{font-size:45px}.grid{grid-template-columns:1fr}.cover{height:230px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input{font:inherit}
+
+header{
+  height:76px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:rgba(9,9,9,.96);
+  backdrop-filter:blur(14px);z-index:10
+}
+
+.logo{font-family:'Space Grotesk';font-size:23px;font-weight:700;letter-spacing:-1.5px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:28px}
+nav button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600}
+nav button:hover,nav button.active{color:var(--accent)}
+
+main{max-width:1250px;min-height:calc(100vh - 150px);margin:auto;padding:60px 7% 85px}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.hero{padding:65px 0 70px;border-bottom:1px solid var(--border)}
+.hero h1{font-family:'Space Grotesk';font-size:clamp(45px,8vw,85px);line-height:.98;letter-spacing:-5px;margin:22px 0;max-width:800px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:480px}
+
+.home-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}
+.home-card{min-height:205px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:28px;text-align:left;color:white;cursor:pointer;transition:.2s}
+.home-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.home-card small{color:var(--accent);letter-spacing:2px}
+.home-card h2{font-family:'Space Grotesk';font-size:28px;margin:35px 0 8px}
+.home-card p{color:var(--muted);font-size:12px}
+
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px}
+.heading h1{font-family:'Space Grotesk';font-size:46px;letter-spacing:-2px;margin:10px 0 0}
+.heading p{font-size:12px;color:var(--muted)}
+
+.search{width:100%;background:var(--panel);border:1px solid var(--border);padding:15px;color:white;outline:none;border-radius:4px;font-size:13px;margin-bottom:20px}
+.search:focus{border-color:var(--accent)}
+
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}
+.filter{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:4px;font-size:11px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--accent);color:#090909;border-color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.item{background:var(--panel);border:1px solid var(--border);border-radius:5px;overflow:hidden;cursor:pointer;transition:.2s}
+.item:hover{border-color:#666;transform:translateY(-4px)}
+.cover{height:185px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#222b1b,#10130d)}
+.character-photo{width:100%;height:100%;object-fit:cover;object-position:center 40%;background:#111;display:block;position:absolute;inset:0}
+.character-photo.tvd-photo{object-position:center 38%}
+.work-poster{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block;position:absolute;inset:0}
+.work-poster.tvd-poster{object-position:center 30%}
+.cover.poster-cover:before,.cover.poster-cover:after{display:none}
+.cover.poster-cover:after{content:"";display:block;position:absolute;inset:35% 0 0;width:auto;height:auto;border:0;transform:none;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);z-index:1}
+.cover.poster-cover span{position:absolute;bottom:14px;left:14px;right:14px;text-align:left;font-size:24px;text-shadow:0 2px 8px #000;z-index:2}
+.cover.poster-cover small{z-index:2;color:#eee}
+.character-photo-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.05) 72%);z-index:1}
+.cover.character-cover:before,.cover.character-cover:after{display:none}
+.cover.character-cover.image-missing:before,.cover.character-cover.image-missing:after{display:block}
+.cover.character-cover.image-missing .character-photo-shade{display:none}
+.cover.character-cover span{position:absolute;bottom:14px;left:14px;right:14px;text-align:left;font-size:23px;text-shadow:0 2px 8px #000;z-index:2}
+.cover.character-cover small{z-index:2;color:#eee}
+.cover:before,.cover:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);transform:rotate(45deg)}
+.cover:before{width:170px;height:170px}
+.cover:after{width:115px;height:115px;border-color:rgba(183,255,74,.25)}
+.cover span{font-family:'Space Grotesk';font-size:28px;font-weight:700;letter-spacing:-1px;text-align:center;padding:10px;z-index:1}
+.cover small{position:absolute;bottom:12px;left:14px;color:#aaa;font-size:9px;letter-spacing:2px;z-index:1}
+.cover.c1{background:linear-gradient(135deg,#222b1b,#10130d)}
+.cover.c2{background:linear-gradient(135deg,#291b22,#120d10)}
+.cover.c3{background:linear-gradient(135deg,#1b2230,#0d1017)}
+.cover.c4{background:linear-gradient(135deg,#2a2418,#14110c)}
+.cover.c5{background:linear-gradient(135deg,#242024,#111)}
+.cover.c6{background:linear-gradient(135deg,#182525,#0c1414)}
+
+.info{padding:16px}
+.category{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.info h3{font-family:'Space Grotesk';font-size:17px;margin:8px 0}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:13px}
+
+.back{background:none;border:0;color:var(--accent);cursor:pointer;font-size:11px;margin-bottom:30px;padding:0}
+.description{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:25px}
+.empty{display:none;color:var(--muted);padding:40px;text-align:center;border:1px solid var(--border)}
+.detail-cover{height:240px;margin-bottom:28px}
+.detail h1{font-family:'Space Grotesk';font-size:42px;margin:10px 0}
+.pack-row{display:flex;justify-content:space-between;align-items:center;padding:19px;background:var(--panel);border:1px solid var(--border);margin-bottom:10px;gap:15px}
+.pack-row h3{font-family:'Space Grotesk';font-size:15px;margin:0 0 5px}
+.pack-row p{color:var(--muted);font-size:11px;margin:0}
+.download{background:var(--accent);border:0;padding:11px 18px;font-size:10px;font-weight:800;cursor:pointer;border-radius:3px}
+.download:hover{background:#d0ff8d}
+
+.creator-placeholder{border:1px solid var(--border);background:var(--panel);padding:60px 25px;text-align:center}
+.creator-placeholder h2{font-family:'Space Grotesk'}
+.creator-placeholder p{color:var(--muted);font-size:13px}
+
+footer{border-top:1px solid var(--border);padding:25px 7%;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:800px){main{padding:45px 5% 65px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){
+header{padding:0 4%;height:68px}.logo{font-size:19px}nav{gap:13px}nav button{font-size:10px}
+.home-cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+.heading{display:block}.heading h1{font-size:39px}
+.pack-row{align-items:flex-start;flex-direction:column}
+footer{gap:12px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">DOOM<span>SCENE</span></div>
-<nav>
-<button onclick="filter('all')">Discover</button>
-<button onclick="filter('series')">Series</button>
-<button onclick="filter('movies')">Movies</button>
-<button onclick="filter('anime')">Anime</button>
-</nav>
-<button class="login">SIGN IN</button>
+  <div class="logo">DOOM<span>SCENE</span></div>
+  <nav>
+    <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+    <button data-page="scenepacks" onclick="showPage('scenepacks')">Scenepacks</button>
+    <button data-page="creators" onclick="showPage('creators')">Creators</button>
+  </nav>
 </header>
 
-<section class="hero">
-<small>THE EDITOR'S ARCHIVE</small>
-<h1>FIND YOUR<br>NEXT <span>SCENE.</span></h1>
-<p>Explore scenepacks, discover characters and find everything you need for your next edit.</p>
+<main>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">THE EDITOR'S ARCHIVE</div>
+    <h1>FIND YOUR NEXT <span>SCENE.</span></h1>
+    <p>A curated archive of scenepacks for editors. Explore collections, discover characters and find your next source.</p>
+  </div>
+
+  <div class="home-cards">
+    <button class="home-card" onclick="showPage('scenepacks')">
+      <small>01 / ARCHIVE</small>
+      <h2>Scenepacks ↗</h2>
+      <p>Browse series, movies, anime and characters.</p>
+    </button>
+    <button class="home-card" onclick="showPage('creators')">
+      <small>02 / COMMUNITY</small>
+      <h2>Creators ↗</h2>
+      <p>Explore the creators section.</p>
+    </button>
+  </div>
 </section>
 
-<main>
-<div class="tabs">
-<button class="tab active" onclick="filter('all',this)">All packs</button>
-<button class="tab" onclick="filter('series',this)">Series</button>
-<button class="tab" onclick="filter('movies',this)">Movies</button>
-<button class="tab" onclick="filter('anime',this)">Anime</button>
-</div>
+<section class="page" id="scenepacks">
+  <div class="heading">
+    <div>
+      <div class="eyebrow">THE COLLECTION</div>
+      <h1>Scenepacks.</h1>
+    </div>
+    <p id="resultCount"></p>
+  </div>
 
-<div class="tools">
-<input id="search" placeholder="Search scenepacks..." oninput="searchPacks()">
-<select id="sort" onchange="searchPacks()">
-<option value="normal">Featured</option>
-<option value="az">A - Z</option>
-</select>
-</div>
+  <input class="search" id="search" placeholder="Search series, movies or characters..." oninput="renderWorks()">
 
-<h2 id="heading">Featured scenepacks</h2>
+  <div class="filters">
+    <button class="filter active" onclick="setFilter('All',this)">All</button>
+    <button class="filter" onclick="setFilter('Series',this)">Series</button>
+    <button class="filter" onclick="setFilter('Movies',this)">Movies</button>
+    <button class="filter" onclick="setFilter('Anime',this)">Anime</button>
+  </div>
 
-<div class="grid" id="grid">
-<div class="card" data-category="series" data-name="Wednesday Addams" onclick="openPack('Wednesday Addams')">
-<div class="cover"><span>WEDNESDAY</span></div>
-<div class="info"><b>Wednesday Addams</b><div class="tag">SERIES · 4K</div></div>
-</div>
+  <div class="grid" id="workGrid"></div>
+  <div class="empty" id="empty">No results found.</div>
+</section>
 
-<div class="card" data-category="series" data-name="Thomas Shelby" onclick="openPack('Thomas Shelby')">
-<div class="cover"><span>THOMAS SHELBY</span></div>
-<div class="info"><b>Thomas Shelby</b><div class="tag">SERIES · 1080P</div></div>
-</div>
+<section class="page" id="workPage">
+  <button class="back" onclick="showPage('scenepacks')">← BACK TO SCENEPACKS</button>
+  <div class="heading">
+    <div>
+      <div class="eyebrow" id="workCategory"></div>
+      <h1 id="workTitle"></h1>
+    </div>
+  </div>
+  <p class="description">Choose a character to explore their available scenepacks.</p>
+  <div class="grid" id="characterGrid"></div>
+  <div class="empty" id="characterEmpty">No characters available.</div>
+</section>
 
-<div class="card" data-category="movies" data-name="Katniss Everdeen" onclick="openPack('Katniss Everdeen')">
-<div class="cover"><span>KATNISS EVERDEEN</span></div>
-<div class="info"><b>Katniss Everdeen</b><div class="tag">MOVIES · 4K</div></div>
-</div>
+<section class="page" id="characterPage">
+  <button class="back" onclick="goBackToWork()">← BACK TO CHARACTERS</button>
+  <div class="eyebrow" id="characterWork"></div>
+  <h1 id="characterTitle" style="font-family:'Space Grotesk';font-size:42px"></h1>
+  <p class="description">Available scenepacks for this character.</p>
+  <div id="characterPacks"></div>
+</section>
 
-<div class="card" data-category="series" data-name="Jenna Ortega" onclick="openPack('Jenna Ortega')">
-<div class="cover"><span>JENNA ORTEGA</span></div>
-<div class="info"><b>Jenna Ortega</b><div class="tag">SERIES · 1080P</div></div>
-</div>
+<section class="page" id="creators">
+  <div class="heading">
+    <div>
+      <div class="eyebrow">COMMUNITY</div>
+      <h1>Creators.</h1>
+    </div>
+  </div>
+  <div class="creator-placeholder">
+    <div class="eyebrow">COMING SOON</div>
+    <h2>Creator profiles are coming soon.</h2>
+    <p>The creators section is currently under development.</p>
+  </div>
+</section>
 
-<div class="card" data-category="anime" data-name="Gojo Satoru" onclick="openPack('Gojo Satoru')">
-<div class="cover"><span>GOJO SATORU</span></div>
-<div class="info"><b>Gojo Satoru</b><div class="tag">ANIME · 4K</div></div>
-</div>
-
-<div class="card" data-category="movies" data-name="Paul Atreides" onclick="openPack('Paul Atreides')">
-<div class="cover"><span>PAUL ATREIDES</span></div>
-<div class="info"><b>Paul Atreides</b><div class="tag">MOVIES · 4K</div></div>
-</div>
-</div>
 </main>
 
-<footer>© 2027 DOOMSCENE — MADE FOR EDITORS</footer>
-
-<div class="modal" id="modal" onclick="closePack()">
-<div class="modal-box" onclick="event.stopPropagation()">
-<h2 id="packName"></h2>
-<p>Explore this scenepack and prepare your next edit.</p>
-<button onclick="alert('Download system will be added later.')">VIEW PACK</button>
-<button onclick="closePack()" style="background:#333;color:white">CLOSE</button>
-</div>
-</div>
+<footer>
+  <span>DOOMSCENE — THE EDITOR'S ARCHIVE</span>
+  <a href="https://discord.gg/dooms" target="_blank" rel="noopener noreferrer">Discord: Dooms ↗</a>
+</footer>
 
 <script>
-let current='all';
+const works = [
+  {
+    id:1,title:"Euphoria",poster:"https://image.tmdb.org/t/p/original/prou1txo9ElM5YLqViO7tYGJ8lG.jpg",category:"Series",style:"c1",
+    characters:[
+      {name:"Rue Bennett",image:"https://media.vogue.es/photos/61e7cc1faf5aabd4ceb2549c/master/w_1600%2Cc_limit/rue%2520hoodie.jpg",packs:["Rue Bennett — Scenepack 01","Rue Bennett — Scenepack 02"]},
+      {name:"Jules Vaughn",image:"https://i.pinimg.com/originals/95/c3/69/95c36915ed570d148d4676d3a1e8901c.jpg",packs:["Jules Vaughn — Scenepack 01"]},
+      {name:"Maddy Perez",image:"https://i.pinimg.com/originals/5d/f9/6c/5df96c251a487461fc86045e439422a4.jpg",packs:["Maddy Perez — Scenepack 01"]},
+      {name:"Cassie Howard",image:"https://i.pinimg.com/originals/7e/47/09/7e470921d69fa7b015d4474c122e9f90.jpg",packs:["Cassie Howard — Scenepack 01"]}
+    ]
+  },
+  {
+    id:2,title:"The Vampire Diaries",poster:"https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p3563021_b_v8_bb.jpg",category:"Series",style:"c2",
+    characters:[
+      {name:"Elena Gilbert",image:"https://hips.hearstapps.com/digitalspyuk.cdnds.net/12/37/ustv_vampire_diaries_s4_characters_6.jpg?crop=1xw%3A0.74875xh%3Bcenter%2Ctop&resize=1200%3A%2A",packs:["Elena Gilbert — Scenepack 01"]},
+      {name:"Damon Salvatore",image:"https://1.bp.blogspot.com/-90YnVqgeDO8/WiPtHeM-mrI/AAAAAAAAFWM/CinkG4-Nuq0CaWL-UHvblFiXznSXyltkwCK4BGAYYCw/s1600/Damon-Salvatore-GIFs-From-Vampire-Diaries.png.jpeg",packs:["Damon Salvatore — Scenepack 01"]},
+      {name:"Stefan Salvatore",image:"https://st1.uvnimg.com/e1/25/1c37acfc23de949c7890b6ce3124/stefan-salvatore.jpg",packs:["Stefan Salvatore — Scenepack 01"]},
+      {name:"Katherine Pierce",image:"https://i.pinimg.com/originals/e2/47/0f/e2470f4aa04b6a45e9d363d71c3e03af.jpg",packs:["Katherine Pierce — Scenepack 01"]}
+    ]
+  },
+  {
+    id:3,title:"Spider-Man",poster:"https://artofthemovies.co.uk/cdn/shop/products/IMG_8130_6e953a53-6019-4535-8269-63f420467f7a.jpg?v=1659454975&width=1946",category:"Movies",style:"c3",
+    characters:[
+      {name:"Peter Parker",image:"https://medien.filmreporter.de/images/50295.jpg",packs:["Peter Parker — Scenepack 01"]},
+      {name:"MJ",image:"https://i.pinimg.com/originals/78/d5/66/78d566f4b2bfd771a67204e2275f8e08.jpg",packs:["MJ — Scenepack 01"]},
+      {name:"Harry Osborn",image:"https://i.pinimg.com/736x/0c/b5/a5/0cb5a5cef39fd3c64aeee71bdb590610--spiderman--amazing-spiderman.jpg",packs:["Harry Osborn — Scenepack 01"]}
+    ]
+  },
+  {
+    id:4,title:"Fight Club",poster:"https://www.originalfilmart.com/cdn/shop/files/fight_club_1999_advance_style_A_original_film_art_59c1802c-86a0-4be8-8894-d6fd9e0dde93_5000x.webp?v=1703028197",category:"Movies",style:"c4",
+    characters:[
+      {name:"Tyler Durden",image:"https://hips.hearstapps.com/hmg-prod/images/brad-pitt-el-club-de-la-lucha-66204d1a6ae57.jpg",packs:["Tyler Durden — Scenepack 01"]},
+      {name:"The Narrator",image:"https://nofilmschool.com/media-library/fight-club-voiceover-by-david-fincher.jpg?coordinates=127%2C0%2C127%2C0&height=700&id=61687630&width=1245",packs:["The Narrator — Scenepack 01"]},
+      {name:"Marla Singer",image:"https://i.pinimg.com/originals/e4/04/a2/e404a2b05289e2168ac032ce59d151ee.jpg",packs:["Marla Singer — Scenepack 01"]}
+    ]
+  },
+  {
+    id:5,title:"Jujutsu Kaisen",poster:"https://www.justwatch.com/images/poster/315813561/s718/season-1.jpg",category:"Anime",style:"c5",
+    characters:[
+      {name:"Gojo Satoru",image:"https://image.zeta-ai.io/profile-image/b4ce1439-4a76-4f92-bf41-59d28dcb72ec/fb14d6fe-57cc-4e01-bb24-b1fdac9a1642/29f5e231-46c6-4eeb-9d4a-b9afe598dacd.jpeg",packs:["Gojo Satoru — Scenepack 01"]},
+      {name:"Yuji Itadori",image:"https://images.everyeye.it/img-notizie/scopri-5-migliori-stregoni-jujutsu-kaisen-v3-764386-1200x1200.webp",packs:["Yuji Itadori — Scenepack 01"]},
+      {name:"Megumi Fushiguro",image:"https://p9.qhimg.com/t11508c75c8edb9b23e7f61e00e.jpg",packs:["Megumi Fushiguro — Scenepack 01"]}
+    ]
+  },
+  {
+    id:6,title:"Death Note",poster:"https://image.tmdb.org/t/p/original/o6rz8BTCl2kjQtyNBH3KddRcu7T.jpg",category:"Anime",style:"c6",
+    characters:[
+      {name:"Light Yagami",image:"https://img.52tiemo.com/uploads/allimg/2023052010/hhwv2z5c3ty.jpg",packs:["Light Yagami — Scenepack 01"]},
+      {name:"L",image:"https://image.jannyai.com/bot-avatars/KQp0Mn0iY2e21BhZkvBd8.webp",packs:["L — Scenepack 01"]},
+      {name:"Misa Amane",image:"https://iv1.lisimg.com/image/5978338/740full-misa-amane.jpg",packs:["Misa Amane — Scenepack 01"]}
+    ]
+  }
+];
 
-function filter(category,button){
-current=category;
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-if(button)button.classList.add('active');
-else document.querySelectorAll('.tab')[0].classList.add('active');
-document.getElementById('heading').textContent=category==='all'?'Featured scenepacks':category+' scenepacks';
-searchPacks();
+let currentFilter="All";
+let selectedWork=null;
+let selectedCharacter=null;
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id || (id==="workPage" || id==="characterPage") && b.dataset.page==="scenepacks");
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function searchPacks(){
-let q=document.getElementById('search').value.toLowerCase();
-let cards=[...document.querySelectorAll('.card')];
-if(document.getElementById('sort').value==='az')cards.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));
-cards.forEach(card=>{
-let match=card.dataset.name.toLowerCase().includes(q);
-let category=current==='all'||card.dataset.category===current;
-card.style.display=match&&category?'':'none';
-});
-document.getElementById('grid').append(...cards);
+function setFilter(category,button){
+  currentFilter=category;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderWorks();
 }
 
-function openPack(name){
-document.getElementById('packName').textContent=name;
-document.getElementById('modal').style.display='flex';
+function renderWorks(){
+  const query=document.getElementById("search").value.trim().toLowerCase();
+
+  const results=works.filter(work=>{
+    const categoryMatch=currentFilter==="All"||work.category===currentFilter;
+    const nameMatch=work.title.toLowerCase().includes(query);
+    const characterMatch=work.characters.some(c=>c.name.toLowerCase().includes(query));
+    return categoryMatch&&(nameMatch||characterMatch);
+  });
+
+  const grid=document.getElementById("workGrid");
+  grid.innerHTML="";
+
+  results.forEach(work=>{
+    const card=document.createElement("article");
+    card.className="item";
+    card.innerHTML=`
+      <div class="cover poster-cover ${work.style}">
+        <img class="work-poster ${work.id===2 ? 'tvd-poster' : ''}" src="${work.poster}" alt="${work.title} poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.remove('poster-cover')">
+        <span>${work.title}</span>
+        <small>DOOMSCENE ARCHIVE</small>
+      </div>
+      <div class="info">
+        <div class="category">${work.category}</div>
+        <h3>${work.title}</h3>
+        <div class="meta">
+          <span>${work.characters.length} characters</span>
+          <span>Explore ↗</span>
+        </div>
+      </div>`;
+    card.onclick=()=>openWork(work);
+    grid.appendChild(card);
+  });
+
+  document.getElementById("empty").style.display=results.length?"none":"block";
+  document.getElementById("resultCount").textContent=results.length+" results";
 }
-function closePack(){
-document.getElementById('modal').style.display='none';
+
+function openWork(work){
+  selectedWork=work;
+  document.getElementById("workTitle").textContent=work.title;
+  document.getElementById("workCategory").textContent=work.category;
+
+  const grid=document.getElementById("characterGrid");
+  grid.innerHTML="";
+
+  work.characters.forEach((character,index)=>{
+    const card=document.createElement("article");
+    card.className="item";
+    card.innerHTML=`
+      <div class="cover character-cover ${work.style}">
+        <img class="character-photo ${work.id===2 ? 'tvd-photo' : ''}" src="${character.image}" alt="${character.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-missing')">
+        <div class="character-photo-shade"></div>
+        <span>${character.name}</span>
+        <small>CHARACTER ARCHIVE</small>
+      </div>
+      <div class="info">
+        <div class="category">CHARACTER</div>
+        <h3>${character.name}</h3>
+        <div class="meta"><span>${character.packs.length} scenepacks</span><span>Explore ↗</span></div>
+      </div>`;
+    card.onclick=()=>openCharacter(character);
+    grid.appendChild(card);
+  });
+
+  showPage("workPage");
 }
+
+function openCharacter(character){
+  selectedCharacter=character;
+  document.getElementById("characterTitle").textContent=character.name;
+  document.getElementById("characterWork").textContent=selectedWork.title;
+
+  const container=document.getElementById("characterPacks");
+  container.innerHTML="";
+
+  character.packs.forEach(pack=>{
+    const row=document.createElement("div");
+    row.className="pack-row";
+    row.innerHTML=`
+      <div>
+        <h3>${pack}</h3>
+        <p>${selectedWork.title} · ${character.name}</p>
+      </div>
+      <button class="download" onclick="showDownloadMessage()">DOWNLOAD</button>`;
+    container.appendChild(row);
+  });
+
+  showPage("characterPage");
+}
+
+function goBackToWork(){
+  if(selectedWork)openWork(selectedWork);
+}
+
+function showDownloadMessage(){
+  alert("Download link will be added soon.");
+}
+
+renderWorks();
 </script>
 </body>
 </html>
